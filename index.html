@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Anime & TV Ranker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>RankVault</h1>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Filter your list..." />
+      <select id="tierFilter">
+        <option value="ALL">All Grades</option>
+        <option value="S">S Grade (9.0+)</option>
+        <option value="A">A Grade (8.0–8.99)</option>
+        <option value="B">B Grade (7.0–7.99)</option>
+        <option value="C">C Grade (5.0–5.99)</option>
+        <option value="D">D Grade (4.0–4.99)</option>
+        <option value="F">F Grade (&lt; 4.0)</option>
+      </select>
+      <button id="openModalBtn" class="btn-primary">+ Add Title</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ranking grid will be dynamically populated here -->
+    <section id="rankingGrid" class="ranking-grid"></section>
+  </main>
+
+  <!-- add/modify title modal -->
+  <div id="addModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Add &amp; Rate Title</h2>
+      <div class="api-search">
+        <input type="text" id="apiQuery" placeholder="Search AniList..." />
+        <button id="apiSearchBtn" type="button">Find</button>
+      </div>
+      <div id="apiResults" class="api-results"></div>
+
+      <form id="rankForm">
+        <input type="hidden" id="selectedImage" />
+        <label>Title <input type="text" id="titleInput" required /></label>
+        <label>
+          Story (0–10)
+          <input type="number" id="storyScore" min="0" max="10" step="any" value="8" />
+        </label>
+        <label>
+          Animation/Visuals (0–10)
+          <input type="number" id="visualScore" min="0" max="10" step="any" value="8" />
+        </label>
+        <label>
+          Soundtrack (0–10)
+          <input type="number" id="soundScore" min="0" max="10" step="any" value="8" />
+        </label>
+        <label>
+          Enjoyment (0–10)
+          <input type="number" id="enjoymentScore" min="0" max="10" step="any" value="8" />
+        </label>
+        <label>
+          Exact Score Override (0–10, optional)
+          <input
+            type="number"
+            id="exactScoreInput"
+            min="0"
+            max="10"
+            step="any"
+            placeholder="Auto-calculated if blank"
+          />
+        </label>
+        <label>
+          Notes
+          <textarea id="notesInput" rows="2" placeholder="Your thoughts..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="closeModalBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Rank</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
